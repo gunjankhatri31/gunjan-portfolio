@@ -2,7 +2,7 @@ Gunjan Khatri · AI/ML Portfolio
 
 Personal portfolio website for Gunjan Khatri, engineering student at Ramrao Adik Institute of Technology (D.Y. Patil University), Navi Mumbai. It highlights AI/ML work, skills, and the current project, SkinScan.
 
-Live site: https://your-domain.com (replace with your domain or Vercel URL after deployment)
+Live site: https://gunjan-portfolio-nine.vercel.app/
 
 Features
 Light and dark mode with a toggle that remembers your choice
