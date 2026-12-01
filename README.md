@@ -40,6 +40,8 @@ All content and styling live in index.html:
 
 Colors: the :root block (light mode) and the :root[data-theme="dark"] block (dark mode). Change the --accent values to update the accent color.
 Text: search for the section headings or the hero text to find the content you want to edit.
+
+
 Contact links: search for mailto, tel, github.com, and linkedin.com.
 Contact
 Email: gunjan2020khatri@gmail.com
