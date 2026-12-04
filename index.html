@@ -116,6 +116,16 @@ h1 { font-size: clamp(2.5rem, 6.5vw, 4.2rem); line-height: 1.05; letter-spacing:
 .term-body b { color: var(--accent); font-weight: 600; }
 .term-body .out { color: var(--text); padding-left: 16px; }
 
+/* profile photo */
+.hero-side { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.hero-side .term { width: 100%; }
+.profile-pic {
+  width: 200px; height: 200px; border-radius: 50%;
+  object-fit: cover; object-position: 50% 20%;
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 0 6px var(--glow), var(--shadow);
+}
+
 /* marquee */
 .marquee { overflow: hidden; border-block: 1px solid var(--border); background: var(--surface); padding: 14px 0; }
 .track { display: flex; width: max-content; animation: slide 30s linear infinite; }
@@ -225,16 +235,19 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <a class="btn" href="#contact">Get in touch</a>
       </div>
     </div>
-    <div class="term" aria-hidden="true">
-      <div class="term-bar"><i></i><i></i><i></i></div>
-      <div class="term-body">
-        <div><b>$</b> whoami</div>
-        <div class="out">gunjan khatri · AI/ML engineering student</div>
-        <div><b>$</b> cat focus.txt</div>
-        <div class="out">deep learning · computer vision · full-stack</div>
-        <div><b>$</b> ls projects/</div>
-        <div class="out">skinscan/</div>
-        <div><b>$</b> <span class="caret">▌</span></div>
+    <div class="hero-side">
+      <img class="profile-pic" src="profile_picture.jpeg" alt="Portrait of Gunjan Khatri">
+      <div class="term" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i></div>
+        <div class="term-body">
+          <div><b>$</b> whoami</div>
+          <div class="out">gunjan khatri · AI/ML engineering student</div>
+          <div><b>$</b> cat focus.txt</div>
+          <div class="out">deep learning · computer vision · full-stack</div>
+          <div><b>$</b> ls projects/</div>
+          <div class="out">skinscan/</div>
+          <div><b>$</b> <span class="caret">▌</span></div>
+        </div>
       </div>
     </div>
   </header>
