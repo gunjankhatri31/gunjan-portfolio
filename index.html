@@ -162,6 +162,7 @@ dd { margin: 4px 0 0; font-weight: 500; font-size: .95rem; }
 .note { font-size: .85rem !important; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .tag { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .76rem; padding: 4px 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--solid); color: var(--text); }
+.project-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
 .pipeline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
 .step { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .8rem; padding: 6px 12px; border-radius: 999px; background: var(--border); color: var(--text); }
 .arrow { color: var(--accent); font-style: normal; }
@@ -313,15 +314,16 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 
   <section id="project" class="reveal">
     <p class="section-sub">// project</p>
-    <h2>Current <span class="grad">project</span></h2>
+    <h2>Featured <span class="grad">project</span></h2>
     <article class="card feature" style="margin-top:28px">
       <span class="kicker">Deep learning · Medical imaging</span>
-      <h3>SkinScan: Skin Cancer Detection</h3>
-      <p>A transfer learning classifier built on EfficientNet-B0 for dermatoscopic images of pigmented skin lesions, trained on the HAM10000 dataset. Evaluation focuses on macro-F1 and melanoma recall, and Grad-CAM heatmaps show which image regions drove each prediction. The model runs behind a FastAPI backend with a React and TypeScript interface.</p>
+      <h3>SkinScan: Melanoma Screening</h3>
+      <p>A research prototype that estimates the probability that a pigmented skin lesion is melanoma. An EfficientNet-B0 classifier, trained on the HAM10000 dataset with lesion-level splits, is exported to ONNX and served through a FastAPI API. A React and TypeScript web app lets users upload a dermatoscopic image and see the probability, a flag at two decision thresholds, and a Grad-CAM heatmap.</p>
+      <p>On a held-out test set of 1,503 images from 1,120 lesions, the screening threshold of 0.23 detects 87.2% of melanomas. Precision is 33.6%, so about two in three flags are false alarms. These results come from one data split and one training run.</p>
 
       <div class="facts-mini">
         <div><b>10,015</b><span>dermatoscopic images</span></div>
-        <div><b>7</b><span>diagnostic classes</span></div>
+        <div><b>87.2%</b><span>melanoma sensitivity at 0.23</span></div>
         <div><b>EfficientNet-B0</b><span>transfer learning</span></div>
       </div>
 
@@ -333,11 +335,18 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <span class="step">React app</span>
       </div>
 
-      <p class="status">Status: in development. Dataset pipeline in progress, training next.</p>
-      <p class="note">Research prototype for education and research only. Not intended for clinical use.</p>
+      <p class="status">Status: completed. Training, threshold analysis, API, web app, and deployment are done.</p>
+      <p class="note">Open items: review of Grad-CAM localization and evaluation on an independent dataset. The free API sleeps when idle, so the first request can take up to a minute.</p>
+      <p class="note">Research and educational prototype. Not a medical device and not for diagnosis or treatment decisions.</p>
+
+      <div class="project-links">
+        <a class="btn primary" href="https://skinscan-mu.vercel.app" target="_blank" rel="noopener">Live demo</a>
+        <a class="btn" href="https://skinscan-wm5g.onrender.com/docs" target="_blank" rel="noopener">API docs</a>
+        <a class="btn" href="https://github.com/gunjankhatri31/skinscan" target="_blank" rel="noopener">Source code</a>
+      </div>
 
       <div class="tags">
-        <span class="tag">PyTorch</span><span class="tag">EfficientNet-B0</span><span class="tag">Grad-CAM</span><span class="tag">HAM10000</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span>
+        <span class="tag">PyTorch</span><span class="tag">EfficientNet-B0</span><span class="tag">Grad-CAM</span><span class="tag">HAM10000</span><span class="tag">ONNX Runtime</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span>
       </div>
     </article>
   </section>
