@@ -215,7 +215,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       <ul class="menu">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#project">Project</a></li>
+        <li><a href="#project">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <button class="toggle" id="toggle" type="button" aria-label="Switch between light and dark mode">
@@ -232,7 +232,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       <p class="role">Currently <span id="typed"></span><span class="caret">|</span></p>
       <p class="lead">Second-year engineering student in Navi Mumbai, Maharashtra. I build deep learning systems and the full-stack applications that deliver them to users.</p>
       <div class="cta">
-        <a class="btn primary" href="#project">View project</a>
+        <a class="btn primary" href="#project">View projects</a>
         <a class="btn" href="#contact">Get in touch</a>
       </div>
     </div>
@@ -246,7 +246,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
           <div><b>$</b> cat focus.txt</div>
           <div class="out">deep learning · computer vision · full-stack</div>
           <div><b>$</b> ls projects/</div>
-          <div class="out">skinscan/</div>
+          <div class="out">skinscan/ matchsim/</div>
           <div><b>$</b> <span class="caret">▌</span></div>
         </div>
       </div>
@@ -313,8 +313,9 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   </section>
 
   <section id="project" class="reveal">
-    <p class="section-sub">// project</p>
-    <h2>Featured <span class="grad">project</span></h2>
+    <p class="section-sub">// projects</p>
+    <h2>Selected <span class="grad">projects</span></h2>
+
     <article class="card feature" style="margin-top:28px">
       <span class="kicker">Deep learning · Medical imaging</span>
       <h3>SkinScan: Melanoma Screening</h3>
@@ -347,6 +348,39 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 
       <div class="tags">
         <span class="tag">PyTorch</span><span class="tag">EfficientNet-B0</span><span class="tag">Grad-CAM</span><span class="tag">HAM10000</span><span class="tag">ONNX Runtime</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span>
+      </div>
+    </article>
+
+    <article class="card" style="margin-top:24px">
+      <span class="kicker">Systems · Real-time</span>
+      <h3>matchsim: Order Book Simulator</h3>
+      <p>A matching engine simulator that pairs buy and sell orders the way a stock exchange does. Orders match by price, then by arrival time, and every change is pushed to connected browsers over WebSocket. A FastAPI backend holds the book, and a React and TypeScript frontend shows it live.</p>
+      <p>The engine keeps a FIFO queue per price level and a heap for the best bid and ask, and an async lock makes each order atomic. It has 20 automated tests, including randomized checks that the book never crosses and that quantity is conserved. Matching runs at about 569,000 orders per second on one core. That benchmark measures the matching logic only, without HTTP or WebSocket overhead.</p>
+
+      <div class="facts-mini">
+        <div><b>20</b><span>automated tests</span></div>
+        <div><b>568,746</b><span>orders per second, one core</span></div>
+        <div><b>WebSocket</b><span>live book updates</span></div>
+      </div>
+
+      <div class="pipeline" aria-label="Order flow">
+        <span class="step">Order via HTTP</span><i class="arrow">→</i>
+        <span class="step">Async lock</span><i class="arrow">→</i>
+        <span class="step">Price-time match</span><i class="arrow">→</i>
+        <span class="step">WebSocket broadcast</span>
+      </div>
+
+      <p class="status">Status: deployed. Engine, API, and frontend are live.</p>
+      <p class="note">Simulator, not a real exchange. Orders are held in memory and there is no authentication, so the book resets on restart and anyone can cancel any order.</p>
+      <p class="note">The free API host sleeps when idle, so the first request can take 30 to 60 seconds.</p>
+
+      <div class="project-links">
+        <a class="btn primary" href="https://matchsim-zeta.vercel.app" target="_blank" rel="noopener">Live demo</a>
+        <a class="btn" href="https://matchsim-api.onrender.com/docs" target="_blank" rel="noopener">API docs</a>
+      </div>
+
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">WebSocket</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">PyTorch</span>
       </div>
     </article>
   </section>
